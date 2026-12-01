@@ -12,6 +12,7 @@ WORKDIR /var/www/html
 
 RUN apt-get update && apt-get install -y \
     git unzip libzip-dev libicu-dev \
+    libsqlite3-dev pkg-config libonig-dev \
     && docker-php-ext-install pdo_sqlite sqlite3 mbstring bcmath intl zip \
     && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
